@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(to right, #4c4cf1 50%, #ffffff 50%);
+    transition: background 0.5s ease;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.result {
+    text-align: right;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #444;
+    margin-right: 22px;
+}
+
+.coinContainer {
+    display: flex;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+#coin {
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(135deg, goldenrod, gold);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(218, 165, 32, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+}
+
+#faceOne, #faceTwo {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: gold;
+    border-radius: 50%;
+    font-size: 1.8em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5a4b3c;
+    font-weight: 900;
+    backface-visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+#faceTwo {
+    transform: rotateX(180deg);
+}
+
+.buttonsContainer {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+#flipCoinBtn,
+#resetBtn {
+    width: 160px;
+    height: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#flipCoinBtn {
+    background-color: #4c4cf1;
+    color: #fff;
+    border: none;
+    box-shadow: 0 5px 15px rgba(76, 76, 241, 0.4);
+}
+
+#resetBtn {
+    background-color: transparent;
+    color: #4c4cf1;
+    border: 2px solid #4c4cf1;
+}
+
+#flipCoinBtn:hover,
+#resetBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(76, 76, 241, 0.3);
+}
+
+/*  MEDIA QUERIES */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px 15px;
+    }
+
+    #coin {
+        width: 150px;
+        height: 150px;
+    }
+
+    #faceOne, #faceTwo {
+        width: 120px;
+        height: 120px;
+        font-size: 1.4em;
+    }
+
+    .result {
+        font-size: 1rem;
+        margin-right: 10px;
+    }
+
+    #flipCoinBtn,
+    #resetBtn {
+        width: 100%;
+        font-size: 1rem;
+    }
+
+    .buttonsContainer {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
